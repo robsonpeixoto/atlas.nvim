@@ -45,6 +45,7 @@ local config = require("atlas.config")
 ---@field edit? AtlasKeymapValue
 ---@field react? AtlasKeymapValue
 ---@field toggle_resolved? AtlasKeymapValue
+---@field copy_url? AtlasKeymapValue
 ---@field apply_suggestion? AtlasKeymapValue
 ---@field upvote? AtlasKeymapValue
 
@@ -210,6 +211,7 @@ local config = require("atlas.config")
 ---| "ui.comments.edit"
 ---| "ui.comments.react"
 ---| "ui.comments.toggle_resolved"
+---| "ui.comments.copy_url"
 ---| "ui.comments.apply_suggestion"
 ---| "ui.comments.upvote"
 ---| "ui.toggle_panel"
@@ -344,6 +346,7 @@ local descriptions = {
 			react = { desc = "Add reaction", label = "react" },
 			toggle_resolved = { desc = "Toggle resolved", label = "resolve" },
 			apply_suggestion = { desc = "Apply suggestion", label = "apply" },
+			copy_url = { desc = "Copy comment URL", label = "copy comment url" },
 			upvote = { desc = "Toggle upvote", label = "upvote" },
 		},
 		toggle_panel = { desc = "Toggle detail panel", label = "panel" },

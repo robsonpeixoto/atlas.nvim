@@ -8,6 +8,7 @@ local state = require("atlas.pulls.ui.detail.state")
 local actions = require("atlas.pulls.actions")
 local action_runner = require("atlas.core.actions")
 local links = require("atlas.ui.links")
+local comment_url = require("atlas.ui.shared.comment_url")
 
 local registrations = {}
 
@@ -116,6 +117,16 @@ local function browse_current_line()
 	return false
 end
 
+---@return boolean copied
+local function copy_comment_url()
+	local win = state.win
+	if win == nil or not vim.api.nvim_win_is_valid(win) then
+		return false
+	end
+	local entry = state.line_map[vim.api.nvim_win_get_cursor(win)[1]]
+	return comment_url.copy(entry and (entry.comment or entry.review_entry))
+end
+
 ---@param buf integer
 function M.register(buf)
 	local items = {}
@@ -207,12 +218,26 @@ function M.register(buf)
 			end,
 		})
 	)
+	local copy_pr_url = run_pr_action("copy_url")
 	utils.insert_if(
 		items,
 		item("ui.copy_url", {
 			index = 9,
 			opts = { nowait = true, silent = true },
-			callback = run_pr_action("copy_url"),
+			callback = copy_pr_url,
+		})
+	)
+	-- After ui.copy_url: both default to `gy`, and the later mapping wins
+	utils.insert_if(
+		items,
+		item("ui.comments.copy_url", {
+			index = 9,
+			opts = { nowait = true, silent = true },
+			callback = function()
+				if not copy_comment_url() then
+					copy_pr_url()
+				end
+			end,
 		})
 	)
 

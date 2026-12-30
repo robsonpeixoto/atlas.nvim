@@ -1308,6 +1308,7 @@ keymaps = {
       edit = "e",
       react = "gr",
       toggle_resolved = "x",
+      copy_url = "gy", -- Copies the PR or issue URL when the cursor is not on a comment.
       apply_suggestion = "ga",
       upvote = "gu", -- GitHub discussions only.
     },

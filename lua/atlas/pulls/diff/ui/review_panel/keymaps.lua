@@ -1,5 +1,6 @@
 local resolver = require("atlas.core.keymaps")
 local help = require("atlas.ui.popups.help")
+local comment_url = require("atlas.ui.shared.comment_url")
 
 local M = {}
 
@@ -110,6 +111,11 @@ function M.setup(state, callbacks)
 		if url and url ~= "" then
 			vim.ui.open(url)
 		end
+	end)
+
+	add(items, "ui.comments.copy_url", 21, function()
+		local entry = current(state)
+		comment_url.copy(entry and (entry.review_entry or entry.comment or entry.thread_root))
 	end)
 
 	local provider = state.session.provider

@@ -331,6 +331,7 @@ local defaults = {
 				edit = "e",
 				react = "gr",
 				toggle_resolved = "x",
+				copy_url = "gy",
 				apply_suggestion = "ga",
 				upvote = "gu",
 			},

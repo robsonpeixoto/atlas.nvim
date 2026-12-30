@@ -42,6 +42,7 @@ M.action_ids = {
 		"pulls.review.submit_suggestion",
 		"pulls.review.add_note",
 		"ui.comments.toggle_resolved",
+		"ui.comments.copy_url",
 	}, shared_actions),
 	explorer = vim.list_extend({ "ui.copy_url", "pulls.review.add_note" }, shared_actions),
 }
@@ -271,6 +272,9 @@ function M.setup(viewer)
 		end)
 		add(diff_comment_items, "ui.delete", 41, function()
 			viewer:run_annotation_action("delete_comment")
+		end)
+		add(diff_comment_items, "ui.comments.copy_url", 42, function()
+			viewer:copy_comment_url()
 		end)
 	end
 

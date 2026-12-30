@@ -2,6 +2,7 @@ local events = require("atlas.core.events")
 local git_diff = require("atlas.core.git.diff")
 local logger = require("atlas.core.logger")
 local notify = require("atlas.core.notify")
+local comment_url = require("atlas.ui.shared.comment_url")
 local actions = require("atlas.pulls.diff.actions")
 local atlas = require("atlas.pulls.diff.atlas")
 local keymaps = require("atlas.pulls.diff.keymaps")
@@ -828,12 +829,23 @@ function Viewer:add_note()
 	self:run_action("add_note", { session = self.session, selection = selection })
 end
 
-function Viewer:open_in_browser()
-	local annotation = vim.iter(annotations.at_cursor(self.renderer) or {}):find(function(item)
+---@return PullsComment|nil
+local function linked_comment_at_cursor(renderer)
+	local annotation = vim.iter(annotations.at_cursor(renderer) or {}):find(function(item)
 		local url = item.thread and item.thread.comment.url
 		return url ~= nil and url ~= ""
 	end)
-	self:run_action("open_in_browser", { session = self.session, comment = annotation and annotation.thread.comment })
+	return annotation and annotation.thread.comment
+end
+
+function Viewer:copy_comment_url()
+	if not comment_url.copy(linked_comment_at_cursor(self.renderer)) then
+		notify.info("No comment URL on this line")
+	end
+end
+
+function Viewer:open_in_browser()
+	self:run_action("open_in_browser", { session = self.session, comment = linked_comment_at_cursor(self.renderer) })
 end
 
 function Viewer:open_file()

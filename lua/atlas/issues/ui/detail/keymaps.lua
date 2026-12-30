@@ -7,6 +7,7 @@ local utils = require("atlas.ui.shared.utils")
 local actions = require("atlas.issues.actions")
 local state = require("atlas.issues.ui.detail.state")
 local links = require("atlas.ui.links")
+local comment_url = require("atlas.ui.shared.comment_url")
 local detail = require("atlas.issues.ui.detail")
 local registrations = {}
 
@@ -216,15 +217,34 @@ function M.register(buf)
 		})
 	)
 
+	local function copy_issue_url()
+		local issue = state.current_issue
+		if issue then
+			actions.run("copy_issue_url", context(issue))
+		end
+	end
 	utils.insert_if(
 		items,
 		item("ui.copy_url", {
 			index = 9,
 			opts = { nowait = true, silent = true },
+			callback = copy_issue_url,
+		})
+	)
+	-- After ui.copy_url: both default to `gy`, and the later mapping wins
+	utils.insert_if(
+		items,
+		item("ui.comments.copy_url", {
+			index = 9,
+			opts = { nowait = true, silent = true },
 			callback = function()
-				local issue = state.current_issue
-				if issue then
-					actions.run("copy_issue_url", context(issue))
+				local win = state.win
+				if win == nil or not vim.api.nvim_win_is_valid(win) then
+					return
+				end
+				local entry = state.line_map[vim.api.nvim_win_get_cursor(win)[1]]
+				if not comment_url.copy(entry and entry.comment) then
+					copy_issue_url()
 				end
 			end,
 		})

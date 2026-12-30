@@ -1,5 +1,6 @@
 local box = require("atlas.ui.components.box")
 local border = require("atlas.ui.border")
+local comment_url = require("atlas.ui.shared.comment_url")
 local config = require("atlas.config")
 local icons = require("atlas.ui.shared.icons")
 local keymaps = require("atlas.core.keymaps")
@@ -528,6 +529,7 @@ function M.open(owner, opts, path, items, on_action)
 		toggle_resolved = "ui.comments.toggle_resolved",
 		apply_suggestion = "ui.comments.apply_suggestion",
 		preview = "ui.show_details",
+		copy_url = "ui.comments.copy_url",
 	}
 	local keys, labels = {}, {}
 	for name, action_id in pairs(action_ids) do
@@ -657,6 +659,10 @@ function M.open(owner, opts, path, items, on_action)
 	map(keys.react, action("react"))
 	map(keys.toggle_resolved, action("toggle_resolved"))
 	map(keys.apply_suggestion, action("apply_suggestion"))
+	map(keys.copy_url, function()
+		local entry = line_map[vim.api.nvim_win_get_cursor(win)[1]]
+		comment_url.copy(entry and entry.comment)
+	end)
 	map(keys.preview, function()
 		local pr = opts.pr
 		if provider and pr then

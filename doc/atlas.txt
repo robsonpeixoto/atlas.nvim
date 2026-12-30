@@ -1206,6 +1206,7 @@ These `User` events fire after setup or cleanup completes:
           edit             = "e",
           react            = "gr",
           toggle_resolved  = "x",
+          copy_url         = "gy", -- PR or issue URL when not on a comment.
           apply_suggestion = "ga",
           upvote           = "gu", -- GitHub discussions only.
         },
